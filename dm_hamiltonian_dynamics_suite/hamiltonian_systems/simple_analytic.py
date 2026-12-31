@@ -92,8 +92,8 @@ class PotentialFreeSystem(hamiltonian.TimeIndependentHamiltonianSystem):
     q, _ = jnp.linalg.qr(gaussian)
     eigs = jnr.uniform(key2, [num_samples, self.system_dims])
     eigs = self.eigen_values_range.convert_from_unit_interval(eigs)
-    q_eigs = q * eigs[..., None]
-    matrix = jnp.matmul(q_eigs, jnp.swapaxes(q_eigs, -2, -1))
+    q_eigs = q * eigs[..., None, :]
+    matrix = jnp.matmul(q_eigs, jnp.swapaxes(q, -2, -1))
     return dict(matrix=matrix)
 
   def simulate_analytically(
