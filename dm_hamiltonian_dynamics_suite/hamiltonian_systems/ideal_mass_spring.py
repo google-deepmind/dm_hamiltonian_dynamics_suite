@@ -92,7 +92,7 @@ class IdealMassSpring(hamiltonian.TimeIndependentHamiltonianSystem):
     state = utils.uniform_annulus(
         rng_key, num_samples, 2, self.radius_range, self.uniform_annulus)
     q = state[..., :1]
-    p = state[..., 1:] * jnp.sqrt(k * m)
+    p = state[..., 1:] * jnp.sqrt(k * m)[..., None]
     return phase_space.PhaseSpace(position=q, momentum=p)
 
   def sample_params(
